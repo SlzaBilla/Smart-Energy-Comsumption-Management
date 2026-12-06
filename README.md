@@ -1,4 +1,4 @@
-# Smart-Energy-Comsumption-Management (SECM)
+# Smart Energy Comsumption Management (SECM)
 
 Proyek UAS Pemrograman Berorientasi Objek (Tema D14), Program Studi Informatika, Universitas Siliwangi, Semester Ganjil 2026/2027.
 
@@ -8,13 +8,14 @@ Proyek UAS Pemrograman Berorientasi Objek (Tema D14), Program Studi Informatika,
 
 **Tema:** D14, Smart Energy Consumption Management
 
+**Dosen Pengampu:** Rohmat Gunawan, M.T.
+
 | No | Nama | NIM |
 |----|------|-----|
 | 1 | Luthfiyyah Rama Sausan | 257006111177 |
 | 2 | Raisya Zahra Salsabila | 257006111179 |
 | 3 | Salsa Billa Setiawan Putri | 257006111183 |
 
-**Dosen Pengampu:** Rohmat Gunawan, M.T.
 
 ## Studi Kasus
 
@@ -29,25 +30,20 @@ Di rumah tangga, banyak perangkat listrik digunakan setiap hari (AC, TV, kulkas,
 - Mensimulasikan kebijakan penghematan energi sebelum benar-benar diterapkan,
 - Mendapat peringatan jika estimasi biaya melebihi anggaran.
 
-### Fitur utama
+### Fitur (tab pada aplikasi)
 
-| Menu | Fitur |
-|------|-------|
-| 1 | Tambah perangkat (jenis Rumah, Elektronik, atau Pendingin) |
-| 2 | Hapus perangkat |
-| 3 | Daftar perangkat |
-| 4 | Catat penggunaan perangkat (durasi jam) |
-| 5 | Laporan total konsumsi (kWh) dan estimasi biaya |
-| 6 | Ranking perangkat paling boros |
-| 7 | Simulasi penghematan (kurangi durasi atau ganti perangkat hemat energi) |
-| 8 | Atur tarif (flat atau bertingkat) dan anggaran bulanan |
-| 9 | Simpan data |
-| 0 | Simpan dan keluar |
+| Tab | Fungsi |
+|-----|--------|
+| Perangkat | Tambah perangkat (jenis Rumah, Elektronik, atau Pendingin), hapus perangkat, tabel perangkat yang otomatis terurut dari konsumsi terbesar |
+| Penggunaan | Catat durasi pemakaian perangkat dan lihat riwayat catatan |
+| Laporan & Simulasi | Laporan ranking konsumsi dan simulasi penghematan (kurangi durasi atau ganti perangkat hemat energi) |
+| Tarif & Anggaran | Atur tarif (flat atau bertingkat) dan anggaran bulanan |
 
+Bagian atas jendela selalu menampilkan total kWh, estimasi biaya, anggaran, dan status (Aman atau Melebihi Anggaran).
 
 ### Aturan perhitungan
 - Konsumsi (kWh) = daya (watt) x durasi (jam) / 1000
-- Perangkat **elektronik** dalam mode standby: konsumsi ditambah 10%
+- Perangkat **elektronik** yang sering standby: konsumsi ditambah 10%
 - Perangkat **pendingin**: konsumsi dikalikan faktor efisiensi
 - Biaya = kWh x tarif. Pada tarif bertingkat, kWh di atas batas dikenai tarif tingkat 2
 - Daya harus lebih dari 0 watt, ID perangkat harus unik, durasi harus lebih dari 0 dan maksimal 24 jam
@@ -67,55 +63,46 @@ Contoh: AC 750 W, faktor efisiensi 1,2, dipakai 8 jam
 | Exception Handling | `DayaTidakValidException`, `AnggaranTerlampauiException`, serta penanganan `NumberFormatException` dan `IOException` |
 | Collection | `ArrayList` dan `Map` |
 
-
-## Instalasi dan Penggunaan
-
-### Prasyarat
-
-- **JDK 17 atau lebih baru** (minimal JDK 11). Cek dengan `javac -version`.
-- Tidak membutuhkan library tambahan atau database.
-
-### Cara 1: Lewat IDE (VS Code, IntelliJ, dll.)
-
-1. Clone atau unduh repository ini.
-2. Buka folder proyek (yang berisi folder `src`) di IDE.
-3. Buka `src/secm/MainApp.java`, lalu klik **Run**.
-
-### Cara 2: Lewat skrip
-
-- **Windows:** klik dua kali `run.bat`.
-- **Linux/Mac:** jalankan `./run.sh`.
-
-### Cara 3: Lewat terminal
-
-Jalankan dari folder root repository:
-
-```bash
-mkdir out
-javac -d out src/secm/*.java
-java -cp out secm.MainApp
-```
-
-### Menjalankan pengujian
-
-```bash
-java -cp out secm.TestRunner
-```
-
-Pengujian otomatis memeriksa rumus konsumsi, validasi input, biaya, peringkat, peringatan anggaran, simulasi, dan penyimpanan data.
-
-### Contoh penggunaan
-1. Pilih menu `1` untuk menambah perangkat, lalu isi data, misalnya:
-   - jenis `3` (Pendingin), ID `A01`, nama `AC Kamar`, daya `750`, faktor efisiensi `1.2`
-2. Pilih menu `4` untuk mencatat penggunaan: ID `A01`, durasi `8`.
-3. Pilih menu `5` untuk melihat laporan konsumsi dan biaya.
-4. Pilih menu `6` untuk melihat ranking perangkat paling boros.
-5. Pilih menu `7` untuk simulasi penghematan, misalnya kurangi durasi 2 jam.
-6. Pilih menu `0` untuk menyimpan dan keluar.
-
-### Penyimpanan data
-Data tersimpan otomatis di file `data_energi.csv` (dibuat di folder tempat aplikasi dijalankan) saat memilih menu `9` atau `0`, dan dimuat kembali otomatis saat aplikasi dibuka. Untuk memulai dari data kosong, hapus file tersebut.
+Logika bisnis (kelas model) dipisah dari tampilan, sehingga tampilan `MainGUI` (Swing) dan `Main` (console) memakai kelas yang sama.
 
 ---
+## Cara Instalasi dan Penggunaan
 
+### Kebutuhan
+- **JDK 17 atau lebih baru** (Swing sudah termasuk di dalam JDK, tidak perlu library tambahan)
+- Apache NetBeans, VS Code (dengan *Extension Pack for Java*), atau terminal
+
+### Cara 1: NetBeans
+1. Pilih **File > New Project > Java with Ant > Java Application**.
+2. Beri nama project dan **hilangkan centang "Create Main Class"**, lalu Finish.
+3. Salin semua file `.java` dari folder `src` repository ini ke folder `src` project.
+4. Klik kanan **`MainGUI.java`**, pilih **Run File** (atau `Shift + F6`). Jendela aplikasi akan terbuka.
+
+### Cara 2: VS Code
+1. Install **JDK** dan ekstensi **Extension Pack for Java**.
+2. Buka folder repository ini lewat **File > Open Folder**.
+3. Buka `MainGUI.java`, lalu klik **Run** di atas method `main`.
+
+### Cara 3: Terminal
+Dari folder utama repository:
+
+```
+mkdir out
+javac -d out src/*.java
+java -cp out MainGUI
+```
+
+Versi console tetap tersedia: `java -cp out Main`.
+
+### Contoh penggunaan
+1. Tab **Perangkat**: pilih jenis `PENDINGIN`, isi ID `A01`, nama `AC Kamar`, daya `750`, faktor `1.2`, lalu klik **Tambah Perangkat**.
+2. Tab **Penggunaan**: pilih `A01 - AC Kamar`, isi durasi `8`, klik **Catat Penggunaan**.
+3. Lihat ringkasan di bagian atas jendela (sekitar 7,20 kWh dan Rp 10.402).
+4. Tab **Laporan & Simulasi**: lihat ranking, lalu pilih "Kurangi durasi (jam)", isi `2`, klik **Simulasikan**.
+5. Tab **Tarif & Anggaran**: ubah anggaran, lalu catat penggunaan lagi untuk memunculkan peringatan jika biaya melebihi anggaran.
+
+### Penyimpanan data
+Data tersimpan otomatis di file `data_energi.csv` (dibuat di folder tempat aplikasi dijalankan) setiap ada perubahan, dan dimuat kembali saat aplikasi dibuka. Untuk memulai dari data kosong, tutup aplikasi lalu hapus file tersebut.
+
+---
 
