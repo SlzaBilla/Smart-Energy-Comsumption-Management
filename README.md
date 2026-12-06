@@ -2,6 +2,20 @@
 
 Proyek UAS Pemrograman Berorientasi Objek (Tema D14), Program Studi Informatika, Universitas Siliwangi, Semester Ganjil 2026/2027.
 
+## Anggota Kelompok
+
+**Kelas:** E
+
+**Tema:** D14, Smart Energy Consumption Management
+
+| No | Nama | NIM |
+|----|------|-----|
+| 1 | Luthfiyyah Rama Sausan | 257006111177 |
+| 2 | Raisya Zahra Salsabila | 257006111179 |
+| 3 | Salsa Billa Setiawan Putri | 257006111183 |
+
+**Dosen Pengampu:** Rohmat Gunawan, M.T.
+
 ## Studi Kasus
 
 Di rumah tangga, banyak perangkat listrik digunakan setiap hari (AC, TV, kulkas, lampu, dan lainnya). Konsumsi energinya sulit dipantau sehingga tagihan listrik sering melebihi perkiraan dan pengguna tidak tahu perangkat mana yang paling boros.
@@ -104,16 +118,4 @@ Data tersimpan otomatis di file `data_energi.csv` (dibuat di folder tempat aplik
 
 ---
 
-## Anggota Kelompok
 
-**Kelas:** E
-
-**Tema:** D14, Smart Energy Consumption Management
-
-| No | Nama | NIM |
-|----|------|-----|
-| 1 | Luthfiyyah Rama Sausan | 257006111177 |
-| 2 | Raisya Zahra Salsabila | 257006111179 |
-| 3 | Salsa Billa Setiawan Putri | 257006111183 |
-
-**Dosen Pengampu:** Rohmat Gunawan, M.T.
