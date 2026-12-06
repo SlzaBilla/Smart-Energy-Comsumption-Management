@@ -71,7 +71,7 @@ Saat pertama dijalankan, aplikasi memuat data contoh. Data tersimpan otomatis da
 
 ## Anggota Kelompok
 
-**Kelas:** XX
+**Kelas:** E
 **Tema:** D14, Smart Energy Consumption Management
 
 | No | Nama | NIM |
