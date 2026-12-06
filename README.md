@@ -4,25 +4,55 @@ Proyek UAS Pemrograman Berorientasi Objek (Tema D14), Program Studi Informatika,
 
 ## Studi Kasus
 
-Tagihan listrik rumah tangga sering terasa tinggi, tetapi penyebabnya tidak jelas: perangkat mana yang paling boros, berapa biaya sebenarnya, dan apa yang bisa dihemat. Pengguna biasanya hanya tahu total tagihan di akhir bulan, tanpa rincian per perangkat.
+Di rumah tangga, banyak perangkat listrik digunakan setiap hari (AC, TV, kulkas, lampu, dan lainnya). Konsumsi energinya sulit dipantau sehingga tagihan listrik sering melebihi perkiraan dan pengguna tidak tahu perangkat mana yang paling boros.
 
 **SECM** adalah aplikasi desktop (Java Swing) yang membantu mengelola konsumsi energi listrik rumah tangga. Aplikasi ini memungkinkan pengguna untuk:
 
-- Mengelola perangkat listrik per ruangan (lampu, AC, kulkas, televisi, kipas).
-- Mencatat durasi pemakaian perangkat setiap hari.
-- Menghitung konsumsi energi (kWh) dan estimasi biaya berdasarkan golongan tarif listrik.
-- Melihat peringkat perangkat dengan konsumsi tertinggi.
-- Mendapat peringatan bila estimasi biaya melebihi anggaran bulanan.
-- Mensimulasikan kebijakan penghematan (ganti lampu ke LED, mode ECO pada AC, pembatasan jam pakai AC) dan melihat berapa biaya yang bisa dihemat.
+- Mencatat perangkat listrik beserta dayanya,
+- Mencatat lama pemakaian tiap perangkat,
+- Menghitung konsumsi energi (kWh) dan estimasi biaya listrik,
+- Mengetahui perangkat dengan konsumsi tertinggi,
+- Mensimulasikan kebijakan penghematan energi sebelum benar-benar diterapkan,
+- Mendapat peringatan jika estimasi biaya melebihi anggaran.
 
-Rumus dasar yang digunakan:
+### Fitur utama
 
-```
-kWh   = (Daya Watt x Jam Pemakaian) / 1000
-Biaya = kWh x Tarif per kWh
-```
+| Menu | Fitur |
+|------|-------|
+| 1 | Tambah perangkat (jenis Rumah, Elektronik, atau Pendingin) |
+| 2 | Hapus perangkat |
+| 3 | Daftar perangkat |
+| 4 | Catat penggunaan perangkat (durasi jam) |
+| 5 | Laporan total konsumsi (kWh) dan estimasi biaya |
+| 6 | Ranking perangkat paling boros |
+| 7 | Simulasi penghematan (kurangi durasi atau ganti perangkat hemat energi) |
+| 8 | Atur tarif (flat atau bertingkat) dan anggaran bulanan |
+| 9 | Simpan data |
+| 0 | Simpan dan keluar |
 
-Setiap jenis perangkat punya cara hitung sendiri. Contohnya kulkas hanya aktif sebagian waktu (duty cycle), dan televisi tetap memakai daya standby saat tidak menyala.
+
+### Aturan perhitungan
+- Konsumsi (kWh) = daya (watt) x durasi (jam) / 1000
+- Perangkat **elektronik** dalam mode standby: konsumsi ditambah 10%
+- Perangkat **pendingin**: konsumsi dikalikan faktor efisiensi
+- Biaya = kWh x tarif. Pada tarif bertingkat, kWh di atas batas dikenai tarif tingkat 2
+- Daya harus lebih dari 0 watt, ID perangkat harus unik, durasi harus lebih dari 0 dan maksimal 24 jam
+
+Contoh: AC 750 W, faktor efisiensi 1,2, dipakai 8 jam
+-> 750 x 8 / 1000 x 1,2 = **7,2 kWh**, dengan tarif bawaan Rp 1.444,70 per kWh biayanya sekitar **Rp 10.402**.
+
+### Konsep PBO yang diterapkan
+
+| Konsep | Penerapan |
+|--------|-----------|
+| Encapsulation | Atribut `private` dengan getter dan setter |
+| Inheritance | `PerangkatRumah`, `PerangkatElektronik`, `PerangkatPendingin` mewarisi `Perangkat` |
+| Polymorphism | `hitungKonsumsiKwh()` berbeda tiap jenis perangkat; tarif dan kebijakan hemat dapat diganti-ganti |
+| Abstraction | `Perangkat` (abstract class), `KebijakanTarif` dan `KebijakanHemat` (interface) |
+| Association, Aggregation, Composition | `CatatanPenggunaan` ke `Perangkat`; `RumahTangga` memiliki daftar perangkat dan catatan |
+| Exception Handling | `DayaTidakValidException`, `AnggaranTerlampauiException`, serta penanganan `NumberFormatException` dan `IOException` |
+| Collection | `ArrayList` dan `Map` |
+
 
 ## Instalasi dan Penggunaan
 
@@ -60,18 +90,24 @@ java -cp out secm.TestRunner
 
 Pengujian otomatis memeriksa rumus konsumsi, validasi input, biaya, peringkat, peringatan anggaran, simulasi, dan penyimpanan data.
 
-### Cara memakai aplikasi
+### Contoh penggunaan
+1. Pilih menu `1` untuk menambah perangkat, lalu isi data, misalnya:
+   - jenis `3` (Pendingin), ID `A01`, nama `AC Kamar`, daya `750`, faktor efisiensi `1.2`
+2. Pilih menu `4` untuk mencatat penggunaan: ID `A01`, durasi `8`.
+3. Pilih menu `5` untuk melihat laporan konsumsi dan biaya.
+4. Pilih menu `6` untuk melihat ranking perangkat paling boros.
+5. Pilih menu `7` untuk simulasi penghematan, misalnya kurangi durasi 2 jam.
+6. Pilih menu `0` untuk menyimpan dan keluar.
 
-1. **Tab Perangkat:** tambah atau hapus perangkat. Isi kolom *Ekstra* sesuai jenis: Lampu = `LED`/`CFL`/`PIJAR`, AC = `true`/`false` (mode ECO), Kulkas = duty cycle seperti `0.4`.
-2. **Tab Penggunaan:** pilih perangkat, isi tanggal (`yyyy-MM-dd`) dan durasi jam, lalu klik **Catat Penggunaan**.
-3. **Tab Laporan:** isi bulan (`yyyy-MM`), pilih tarif, isi anggaran, lalu klik **Tampilkan Laporan** untuk melihat konsumsi, biaya, perangkat terboros, dan status anggaran.
-4. **Tab Simulasi Hemat:** centang kebijakan penghematan yang ingin dicoba, lalu klik **Simulasikan** untuk membandingkan biaya sebelum dan sesudah.
+### Penyimpanan data
+Data tersimpan otomatis di file `data_energi.csv` (dibuat di folder tempat aplikasi dijalankan) saat memilih menu `9` atau `0`, dan dimuat kembali otomatis saat aplikasi dibuka. Untuk memulai dari data kosong, hapus file tersebut.
 
-Saat pertama dijalankan, aplikasi memuat data contoh. Data tersimpan otomatis dalam format CSV di folder `data/` ketika aplikasi ditutup.
+---
 
 ## Anggota Kelompok
 
 **Kelas:** E
+
 **Tema:** D14, Smart Energy Consumption Management
 
 | No | Nama | NIM |
